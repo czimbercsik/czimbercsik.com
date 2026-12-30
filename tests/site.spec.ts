@@ -201,3 +201,33 @@ test("no CV is linked", async ({ page }) => {
     await expect(page.locator('a[href$=".pdf"]')).toHaveCount(0);
   }
 });
+
+// Phones on their side, less the browser's own bars.
+for (const [width, height] of [
+  [667, 320],
+  [750, 340],
+  [915, 340],
+]) {
+  test(`a hobby fits on a ${width} by ${height} screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    for (const { path } of pages) {
+      await page.goto(path);
+      const buttons = page.locator("#about button");
+      const drawing = page.locator("#about svg");
+      await buttons.first().evaluate((button) => {
+        const top = button.getBoundingClientRect().top + scrollY;
+        scrollTo({ top, behavior: "instant" });
+      });
+      const scrolled = await page.evaluate(() => scrollY);
+      for (const button of await buttons.all()) {
+        await button.click();
+        const text = page.locator(
+          `#${await button.getAttribute("aria-controls")}`,
+        );
+        await expect(text).toBeInViewport({ ratio: 1 });
+        await expect(drawing).toBeInViewport({ ratio: 1 });
+      }
+      expect(await page.evaluate(() => scrollY)).toBe(scrolled);
+    }
+  });
+}
