@@ -1,0 +1,28 @@
+.waypoint {
+  position: absolute;
+  bottom: 0;
+}
+
+.portrait {
+  right: calc(var(--portrait-inset) + var(--portrait-size) / 2);
+}
+
+.exit {
+  left: 0;
+}
+
+.right {
+  right: var(--lane);
+}
+
+.left {
+  left: var(--lane);
+}
+
+/* One column: the track keeps to the left. */
+@media (max-width: 56rem) {
+  .right {
+    right: auto;
+    left: var(--lane);
+  }
+}

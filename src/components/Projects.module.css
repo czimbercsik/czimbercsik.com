@@ -1,0 +1,39 @@
+.heading {
+  margin-bottom: 2.5rem;
+}
+
+.facts {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+}
+
+.withImage {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2.5rem calc(var(--column-gap) * 1.5);
+  align-items: end;
+  margin-top: 2.5rem;
+}
+
+.textOnly {
+  max-width: 46rem;
+  margin-top: 1.5rem;
+}
+
+.image {
+  width: 100%;
+  /* Softens the bright screenshot for a dark room. */
+  filter: brightness(0.85);
+}
+
+.text {
+  display: grid;
+  gap: 1.125rem;
+  justify-items: start;
+}
+
+@media (max-width: 64rem) {
+  .withImage {
+    grid-template-columns: 1fr;
+  }
+}

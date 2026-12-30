@@ -1,0 +1,18 @@
+# Keeps the portrait out of image search. Do not also block it in robots.txt:
+# crawlers must be able to fetch the file to see this header.
+/_next/static/media/portrait*
+  X-Robots-Tag: noindex, noimageindex
+
+# Page data that Next.js writes next to the HTML. Not meant for readers.
+/hu.txt
+  X-Robots-Tag: noindex
+/en.txt
+  X-Robots-Tag: noindex
+
+# The copy Cloudflare serves on its own domain must not compete with the site.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# The CVs are for visitors of the site, not for search results.
+/*.pdf
+  X-Robots-Tag: noindex, noimageindex

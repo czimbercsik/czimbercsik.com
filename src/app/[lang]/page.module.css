@@ -1,0 +1,7 @@
+.page {
+  position: relative;
+  /* Keeps the contour lines, at z-index -1, above the page background. */
+  isolation: isolate;
+  overflow: clip;
+  padding-bottom: 3rem;
+}

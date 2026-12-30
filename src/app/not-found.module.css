@@ -1,0 +1,11 @@
+.page {
+  display: grid;
+  gap: 1rem;
+  padding: var(--gutter);
+}
+
+.code {
+  font-size: var(--text-name);
+  font-weight: 700;
+  line-height: 1;
+}

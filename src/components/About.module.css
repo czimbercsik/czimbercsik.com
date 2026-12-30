@@ -1,0 +1,7 @@
+.story {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  font-size: clamp(1.125rem, 1.8vw, 1.625rem);
+  line-height: 1.6;
+}

@@ -1,0 +1,93 @@
+.jobs {
+  margin-top: 2.5rem;
+}
+
+/* The line runs on to the track and ends in a stop. */
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6rem 3fr 2fr;
+  gap: 0.75rem var(--column-gap);
+  align-items: center;
+  padding-block: 2.125rem;
+}
+
+.job::before,
+.job::after {
+  position: absolute;
+  content: "";
+}
+
+.job::before {
+  top: 0;
+  right: calc(var(--lane) - var(--lane-space));
+  left: 0;
+  z-index: 1;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.job::after {
+  --size: 0.875rem;
+
+  top: calc(var(--size) / -2);
+  right: calc(var(--lane) - var(--lane-space) - var(--size) / 2);
+  z-index: 1;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* One colour for every company, so the logos sit together on the dark page. */
+.logo {
+  height: 2.75rem;
+  background: var(--color-text);
+  mask: no-repeat left center / contain;
+}
+
+.period {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
+
+.description {
+  grid-column: 2 / -1;
+}
+
+@media (max-width: 56rem) {
+  .job::before {
+    right: 0;
+    left: calc(var(--lane) - var(--lane-space));
+  }
+
+  .job::after {
+    right: auto;
+    left: calc(var(--lane) - var(--lane-space) - var(--size) / 2);
+  }
+}
+
+@media (max-width: 40rem) {
+  .job {
+    grid-template-columns: 1fr 3.25rem;
+    gap: 0.5rem 0.75rem;
+    padding-block: 1.5rem;
+  }
+
+  .logo {
+    grid-row: 1;
+    grid-column: 2;
+    height: 2rem;
+    mask-position: right center;
+  }
+
+  .job h3 {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .role,
+  .description {
+    grid-column: 1 / -1;
+  }
+}

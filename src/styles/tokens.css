@@ -1,0 +1,46 @@
+:root {
+  --color-bg: #05080f;
+  --color-text: #c6d1e2;
+  --color-muted: #8493ab;
+  --color-accent: #6ba6ff;
+  --color-line: #26436f;
+  --color-contour: #12213a;
+
+  --font-display: var(--font-archivo), "Arial", sans-serif;
+  --font-body: var(--font-atkinson), "Verdana", sans-serif;
+
+  --text-name: clamp(3rem, 9.4vw, 10rem);
+  --text-section: clamp(2.25rem, 4.4vw, 4rem);
+  --text-title: clamp(1.5rem, 2.8vw, 2.5rem);
+  --text-item: clamp(1.25rem, 2vw, 1.75rem);
+  --text-body: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  --text-small: clamp(0.9375rem, 1.1vw, 1rem);
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --column-gap: clamp(1rem, 2vw, 2rem);
+  --section-space: clamp(4.5rem, 9vw, 8rem);
+
+  --portrait-inset: 11vw;
+  --portrait-size: clamp(9rem, 19vw, 17rem);
+  --track-width: 12px;
+  --lane-width: clamp(1.25rem, 3vw, 2.5rem);
+  /* Distance from the window's edge to the middle of a vertical stretch. */
+  --lane: calc(var(--gutter) + var(--lane-width) / 2);
+  /* Room a section leaves on the side where the track runs. */
+  --lane-space: calc(var(--gutter) + var(--lane-width) + var(--gutter));
+}
+
+@media (max-width: 56rem) {
+  :root {
+    --lane: calc(0.75rem + var(--lane-width) / 2);
+    --portrait-inset: var(--gutter);
+    --lane-space: calc(0.75rem + var(--lane-width) + 1.25rem);
+  }
+}
+
+/* Small screens: the name breaks after the first word and fills the width. */
+@media (max-width: 40rem) {
+  :root {
+    --text-name: 14vw;
+  }
+}

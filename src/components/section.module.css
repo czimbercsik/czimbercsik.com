@@ -1,0 +1,23 @@
+.right,
+.left {
+  position: relative;
+  padding-block: calc(var(--section-space) + var(--lane-width) / 2);
+}
+
+.right {
+  padding-right: var(--lane-space);
+  padding-left: var(--gutter);
+}
+
+.left {
+  padding-right: var(--gutter);
+  padding-left: var(--lane-space);
+}
+
+@media (max-width: 56rem) {
+  .right,
+  .left {
+    padding: calc(var(--section-space) * 0.6) var(--gutter)
+      calc(var(--section-space) * 0.6) var(--lane-space);
+  }
+}

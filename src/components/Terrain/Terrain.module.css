@@ -1,0 +1,24 @@
+.terrain {
+  --size: clamp(60rem, 125vw, 130rem);
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: var(--size);
+  max-width: none;
+  height: calc(var(--size) * 0.75);
+  fill: none;
+  stroke: var(--color-contour);
+  stroke-linecap: round;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.terrain path {
+  vector-effect: non-scaling-stroke;
+}
+
+.index {
+  stroke: var(--color-line);
+}

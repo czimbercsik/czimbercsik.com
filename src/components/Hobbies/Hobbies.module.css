@@ -1,0 +1,120 @@
+.hobbies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem calc(var(--column-gap) * 2);
+  margin-top: 4.5rem;
+}
+
+.hobbies h3 {
+  grid-column: 1 / -1;
+}
+
+/* Tall enough for the longest text, so the page below never moves. */
+.list {
+  grid-row: 2;
+  grid-column: 1;
+  min-height: calc(6 * (1.15 * var(--text-section) + 0.9rem) + 12.5rem);
+}
+
+.name {
+  margin: 0;
+  font: 600 var(--text-section) / 1.15 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.name button {
+  width: 100%;
+  padding: 0.45rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.name button:hover {
+  color: var(--color-text);
+}
+
+.name button[aria-expanded="true"] {
+  color: var(--color-accent);
+}
+
+/* A row that grows from nothing to the height of its text. */
+.text {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+}
+
+.text[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.text p {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.text[data-open="true"] p {
+  padding-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .text {
+    transition: grid-template-rows 0.35s ease-out;
+  }
+}
+
+.drawing {
+  grid-row: 2;
+  grid-column: 2;
+  align-self: center;
+  width: 100%;
+  fill: none;
+  stroke: var(--color-line);
+  stroke-linecap: round;
+}
+
+.drawing path {
+  vector-effect: non-scaling-stroke;
+}
+
+.drawing .outline {
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+}
+
+@media (max-width: 56rem) {
+  .hobbies {
+    display: block;
+    margin-top: 3rem;
+  }
+
+  /* Stays in view while the list is used, over its own solid ground. */
+  .drawing {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: block;
+    height: min(34svh, 60vw);
+    padding-block: 0.5rem;
+    background: var(--color-bg);
+  }
+
+  .list {
+    min-height: calc(6 * (1.15 * var(--text-title) + 1.1rem) + 16.5rem);
+  }
+
+  .name {
+    font-size: var(--text-title);
+  }
+
+  .name button {
+    padding-block: 0.55rem;
+  }
+}
