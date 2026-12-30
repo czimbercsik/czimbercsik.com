@@ -78,19 +78,16 @@ test("unknown addresses get the 404 page", async ({ page }) => {
 const freshTrack = (page: Page) =>
   page.locator("svg path[stroke-dasharray]").getAttribute("stroke-dasharray");
 
-test("the track grows with the scroll", async ({ page }) => {
-  await page.goto("/en");
-  const length = async () => parseFloat((await freshTrack(page)) ?? "0");
-  const start = await length();
-  await page.locator("#about").scrollIntoViewIfNeeded();
-  await expect.poll(length).toBeGreaterThan(start + 1000);
-});
-
-test("narrow screens have a still track", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto("/en");
-  await expect(page.locator("svg path[stroke-dasharray]")).toHaveCount(0);
-});
+for (const width of [360, 1440]) {
+  test(`the track grows with the scroll at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/en");
+    const length = async () => parseFloat((await freshTrack(page)) ?? "0");
+    const start = await length();
+    await page.locator("#about").scrollIntoViewIfNeeded();
+    await expect.poll(length).toBeGreaterThan(start + 1000);
+  });
+}
 
 test("nothing moves by itself with reduced motion", async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -117,8 +114,18 @@ for (const width of [360, 768, 1024, 1440]) {
 
     for (const id of ["gym", "travel", "games", "cooking", "space"]) {
       const button = page.locator(`button[aria-controls="hobby-${id}"]`);
+      await button.scrollIntoViewIfNeeded();
+      const places = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll("#about svg, #about button")].map(
+            (element) => Math.round(element.getBoundingClientRect().top),
+          ),
+        );
+      const placesBefore = await places();
       await button.click();
       await expect(button).toHaveAttribute("aria-expanded", "true");
+      // On narrow screens not even the names or the drawing may move.
+      if (width <= 896) expect(await places()).toEqual(placesBefore);
       await expect(page.locator(`#hobby-${id}`)).toBeVisible();
       await expect(page.locator("#hobby-skiing")).toBeHidden();
       await expect.poll(() => drawing.getAttribute("d")).not.toBe(shape);
@@ -127,7 +134,13 @@ for (const width of [360, 768, 1024, 1440]) {
       // The list reserves room for the longest text, so nothing below moves.
       expect(await pageHeight()).toBe(before);
     }
-    await expect(page.locator("#about svg")).toBeInViewport({ ratio: 0.9 });
+    // Names, drawing and text fit on one screen together.
+    await page.locator("#about h3").evaluate((heading) => {
+      const top = heading.getBoundingClientRect().top + scrollY - 60;
+      scrollTo({ top, behavior: "instant" });
+    });
+    await expect(page.locator("#about svg")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("#hobby-space")).toBeInViewport({ ratio: 1 });
   });
 }
 

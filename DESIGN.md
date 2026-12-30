@@ -49,7 +49,7 @@ Both fonts load the `latin-ext` subset, which Hungarian ő and ű need. Any repl
 
 - **Contours** (`Terrain`): computed from seeded noise at build time, so they need no JavaScript in the browser. One peak, behind the portrait, and no second one. The lines must stay faint enough to read text over.
 - **Track** (`Track`): two thin parallel lines. `Waypoint` pairs mark each turn, and `Track` joins them in document order. To reroute it, move waypoints. Never draw a second track.
-- The track is dim, and brightens down to where the visitor has scrolled. It moves only in answer to scrolling. With reduced motion it does so without easing. Below 56rem it stays dim: next to the scrollbar, a growing line looks like a second one.
+- The track is dim, and brightens down to where the visitor has scrolled. It moves only in answer to scrolling. With reduced motion it does so without easing. On narrow screens it does the same on the left edge, away from the scrollbar.
 - Both are decoration: hidden from screen readers, and the page works without them.
 
 ## Components
@@ -57,7 +57,7 @@ Both fonts load the `latin-ext` subset, which Hungarian ő and ű need. Any repl
 - **Portrait:** the photo with its own background, in a round frame with a thin blue ring. At most 272 px wide. Do not cut it out, tint it or enlarge it. It never appears in link previews.
 - **Job:** its line runs on to the track and ends in a stop. Newest first. The logo is a single-colour shape in `--color-text`, never in brand colours.
 - **Project:** name, one line of facts, short text, an optional image and an optional link. Give a project an image when it has something to show; a text-only one takes less room. The game stays on its MacBook, on a transparent background. Other projects do not need the same frame.
-- **Hobbies:** a list of large names beside one drawing in contour lines. Clicking a name opens its text directly under it and turns the drawing into that hobby's shape. One is always open. The text belongs under its name, never under the drawing, and the list reserves room for the longest one so the page does not move. Scrolling must never change the hobby or hold the page. On narrow screens the drawing sticks to the top while the list is in view. With reduced motion the change is immediate. Shapes live in `Hobbies/shapes.ts`; keep every gap and stroke in them at least 11 units wide, or the lines break up.
+- **Hobbies:** a list of large names beside one drawing in contour lines. Clicking a name opens its text directly under it and turns the drawing into that hobby's shape. One is always open. On wide screens the text belongs under its name, and the list reserves room for the longest one so the page does not move. Scrolling must never change the hobby or hold the page. On narrow screens the names stand in two columns, with the drawing and then the text in fixed places below them. Choosing a hobby changes only what is in those places: no name, drawing or page position may move, and nothing may stick to the top of the screen, where phones have their camera. With reduced motion the change is immediate. Shapes live in `Hobbies/shapes.ts`; keep every gap and stroke in them at least 11 units wide, or the lines break up.
 - **Story:** two connected paragraphs in large type, over the full width. No columns and no loose sentences.
 - **Links:** accent colour with a thin underline, text colour on hover. The hobby names are the only buttons.
 - **Focus:** 2px accent outline, 4px away. Never remove it.

@@ -23,9 +23,3 @@
   stroke: var(--color-bg);
   stroke-width: calc(var(--track-width) - 4px);
 }
-
-@media (max-width: 56rem) {
-  .fresh {
-    display: none;
-  }
-}

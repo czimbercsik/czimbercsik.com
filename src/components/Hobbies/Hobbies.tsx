@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { hobbyIds, type Content, type HobbyId } from "@/content/types";
 import { levelPath, sampleGrid, type Grid } from "@/lib/contourLines";
 import styles from "./Hobbies.module.css";
@@ -22,6 +22,11 @@ const gridOf = (id: HobbyId): Grid => {
 };
 
 const firstPaths = LEVELS.map((level) => levelPath(gridOf(hobbyIds[0]), level));
+
+/** For narrow screens: the first row below the heading and the names. */
+const rowAfterNames = {
+  "--row-after-names": Math.ceil(hobbyIds.length / 2) + 2,
+} as CSSProperties;
 
 const ease = (t: number) => 1 - (1 - t) ** 3;
 
@@ -74,7 +79,7 @@ export const Hobbies = ({ heading, items }: Props) => {
   }, [selected]);
 
   return (
-    <div className={styles.hobbies}>
+    <div className={styles.hobbies} style={rowAfterNames}>
       <h3>{heading}</h3>
       <svg
         ref={drawingRef}
@@ -90,9 +95,9 @@ export const Hobbies = ({ heading, items }: Props) => {
           />
         ))}
       </svg>
-      <ul className={styles.list}>
+      <ul className={styles.list} role="list">
         {hobbyIds.map((id) => (
-          <li key={id}>
+          <li key={id} className={styles.item}>
             <h4 className={styles.name}>
               <button
                 type="button"

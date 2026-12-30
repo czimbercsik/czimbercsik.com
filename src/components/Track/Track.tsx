@@ -8,7 +8,6 @@ const SAMPLE_STEP = 8;
 /** The fresh track reaches down to this share of the window's height. */
 const EYE_LINE = 0.65;
 const EASE_PER_SECOND = 5;
-/** Beside the scrollbar of a narrow page, a growing line looks like another. */
 const NARROW = "(max-width: 56rem)";
 
 type Shape = { width: number; height: number; path: string };
@@ -32,7 +31,7 @@ const samplePath = (path: SVGPathElement): Sample[] => {
 /** Extends the bright part of the track as the visitor scrolls down. */
 const followScroll = (fresh: SVGPathElement) => {
   const page = fresh.ownerSVGElement;
-  if (!page || matchMedia(NARROW).matches) return;
+  if (!page) return;
 
   const samples = samplePath(fresh);
   const total = fresh.getTotalLength();
